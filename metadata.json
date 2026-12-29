@@ -1,0 +1,6 @@
+{
+  "name": "Matbalans",
+  "description": "Personlig veckomeny med svenska recept anpassade efter din vikt, ålder, längd, allergier och dina närmaste svenska mataffärer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
