@@ -36,7 +36,19 @@ function readSaved() {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
     if (!value) return null;
-    return JSON.parse(value) as { settings?: Settings; plan?: WeekPlan; servings?: number; pantry?: string[] };
+    const parsed = JSON.parse(value) as { settings?: Settings; plan?: Partial<WeekPlan> & Record<DayName, Partial<Record<'frukost' | 'lunch' | 'fika' | 'middag', string>>>; servings?: number; pantry?: string[] };
+    if (parsed.plan) {
+      const migrated = {} as WeekPlan;
+      for (const day of DAYS) {
+        migrated[day] = {
+          frukost: parsed.plan[day]?.frukost || '',
+          fika: parsed.plan[day]?.fika || '',
+          middag: parsed.plan[day]?.middag || '',
+        };
+      }
+      return { ...parsed, plan: migrated };
+    }
+    return parsed as { settings?: Settings; plan?: WeekPlan; servings?: number; pantry?: string[] };
   } catch { return null; }
 }
 
