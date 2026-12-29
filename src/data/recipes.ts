@@ -43,14 +43,8 @@ export const RECIPES: Recipe[] = [
     dietTags: ['vegetarisk', 'allt', 'pescatarisk'],
     image: RECIPE_IMAGES.kvargBar,
     accentTone: 'berry',
-    baseCalories: 390,
-    protein: 32,
-    carbs: 38,
-    fat: 11,
-    fiber: 7,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Hög proteinhalt ger stabilt blodsocker och minskar sötsuget under förmiddagen.',
     ingredients: [
       {
         name: 'Kvarg naturell 0,2 %',
@@ -140,14 +134,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'oat',
-    baseCalories: 410,
-    protein: 14,
-    carbs: 62,
-    fat: 11,
-    fiber: 10,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Betaglukaner i havre ger långvarig mättnad till låg energitäthet.',
     ingredients: [
       {
         name: 'Havregryn',
@@ -223,14 +211,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'forest',
-    baseCalories: 420,
-    protein: 19,
-    carbs: 28,
-    fat: 25,
-    fiber: 9,
     hardAllergens: ['agg'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Kombinationen fiber från knäcke, enkelomättat fett och ägg ger jämn energi.',
     ingredients: [
       {
         name: 'Grovt rågknäckebröd',
@@ -297,14 +279,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'forest',
-    baseCalories: 430,
-    protein: 24,
-    carbs: 26,
-    fat: 24,
-    fiber: 6,
     hardAllergens: ['agg'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Rejält med protein direkt på morgonen minskar risken för småätande.',
     ingredients: [
       {
         name: 'Ägg',
@@ -367,14 +343,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'amber',
-    baseCalories: 380,
-    protein: 11,
-    carbs: 41,
-    fat: 18,
-    fiber: 12,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Chiafrön sväller i magen och ger lång mättnad med hela 12 g fiber.',
     ingredients: [
       {
         name: 'Chiafrön',
@@ -436,14 +406,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'oat',
-    baseCalories: 360,
-    protein: 28,
-    carbs: 32,
-    fat: 13,
-    fiber: 6,
     hardAllergens: ['mjolkprotein'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Keso ger långsamt kaseinprotein som mättar extra länge.',
     ingredients: [
       {
         name: 'Keso naturell 4 %',
@@ -518,14 +482,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'berry',
-    baseCalories: 390,
-    protein: 15,
-    carbs: 58,
-    fat: 9,
-    fiber: 9,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'En skopa ärt- eller havreprotein håller frukosten i perfekt makrobalans.',
     ingredients: [
       {
         name: 'Frysta blåbär',
@@ -602,14 +560,8 @@ export const RECIPES: Recipe[] = [
     dietTags: ['pescatarisk', 'allt'],
     image: RECIPE_IMAGES.laxPotatis,
     accentTone: 'forest',
-    baseCalories: 560,
-    protein: 37,
-    carbs: 42,
-    fat: 26,
-    fiber: 6,
     hardAllergens: ['fisk'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Kokt potatis har högst mättnadsindex av alla kolhydratkällor.',
     ingredients: [
       {
         name: 'Laxfilé',
@@ -691,14 +643,8 @@ export const RECIPES: Recipe[] = [
     dietTags: ['allt'],
     image: RECIPE_IMAGES.kycklingSallad,
     accentTone: 'forest',
-    baseCalories: 540,
-    protein: 45,
-    carbs: 38,
-    fat: 21,
-    fiber: 9,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Mycket grönsaker och magert protein ger stor volym på tallriken för måttliga kalorier.',
     ingredients: [
       {
         name: 'Kycklingfilé (svensk)',
@@ -767,14 +713,8 @@ export const RECIPES: Recipe[] = [
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     image: RECIPE_IMAGES.linssoppa,
     accentTone: 'amber',
-    baseCalories: 490,
-    protein: 22,
-    carbs: 66,
-    fat: 13,
-    fiber: 14,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Röda linser är både billiga, mättande och finns i varenda svensk matbutik.',
     ingredients: [
       {
         name: 'Röda linser (torkade)',
@@ -852,14 +792,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['pescatarisk', 'allt'],
     accentTone: 'slate',
-    baseCalories: 495,
-    protein: 42,
-    carbs: 38,
-    fat: 16,
-    fiber: 10,
     hardAllergens: ['fisk'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Perfekt när tiden är knapp – bara blanda direkt och håll kaloribudgeten.',
     ingredients: [
       {
         name: 'Tonfisk i vatten (MSC-märkt)',
@@ -914,14 +848,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'oat',
-    baseCalories: 550,
-    protein: 26,
-    carbs: 34,
-    fat: 32,
-    fiber: 8,
     hardAllergens: ['mjolkprotein'],
     preferredStores: [...BIG_STORES],
-    maintenanceTip: 'Rostad blomkål ger stor volym och fyllighet för få kalorier.',
     ingredients: [
       {
         name: 'Halloumi eller svensk stekost',
@@ -992,14 +920,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['allt'],
     accentTone: 'forest',
-    baseCalories: 485,
-    protein: 32,
-    carbs: 48,
-    fat: 16,
-    fiber: 8,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Hummus ersätter fet majonnäs och tillför både fiber och protein.',
     ingredients: [
       {
         name: 'Fullkornstortilla',
@@ -1061,14 +983,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'amber',
-    baseCalories: 530,
-    protein: 19,
-    carbs: 72,
-    fat: 16,
-    fiber: 13,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Råris och kikärter ger långsam energi och motverkar eftermiddagsdipp.',
     ingredients: [
       {
         name: 'Kikärter (kokta)',
@@ -1134,14 +1050,8 @@ export const RECIPES: Recipe[] = [
     dietTags: ['pescatarisk', 'allt'],
     image: RECIPE_IMAGES.torskRotfrukter,
     accentTone: 'forest',
-    baseCalories: 510,
-    protein: 38,
-    carbs: 44,
-    fat: 18,
-    fiber: 9,
     hardAllergens: ['fisk'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Torsk är ett av de mest proteinrika och kalorisnåla livsmedlen i butiken.',
     ingredients: [
       {
         name: 'Torskrygg (färsk eller fryst)',
@@ -1203,14 +1113,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['allt'],
     accentTone: 'forest',
-    baseCalories: 580,
-    protein: 44,
-    carbs: 48,
-    fat: 21,
-    fiber: 7,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Kycklingfärs ger rejält med protein med hälften så mycket mättat fett.',
     ingredients: [
       {
         name: 'Kycklingfärs (svensk)',
@@ -1285,14 +1189,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'amber',
-    baseCalories: 540,
-    protein: 24,
-    carbs: 78,
-    fat: 12,
-    fiber: 17,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: '17 gram fiber per portion gör detta till en av de mest mättande middagarna.',
     ingredients: [
       {
         name: 'Svarta bönor (kokta)',
@@ -1355,14 +1253,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['allt'],
     accentTone: 'berry',
-    baseCalories: 590,
-    protein: 39,
-    carbs: 64,
-    fat: 17,
-    fiber: 10,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Att dryga ut köttfärssåsen med riven morot sänker kaloritätheten utan att kompromissa med smaken.',
     ingredients: [
       {
         name: 'Nötfärs 10 % (svensk)',
@@ -1427,14 +1319,8 @@ export const RECIPES: Recipe[] = [
     dietTags: ['pescatarisk', 'allt'],
     image: RECIPE_IMAGES.laxPotatis,
     accentTone: 'forest',
-    baseCalories: 545,
-    protein: 37,
-    carbs: 36,
-    fat: 27,
-    fiber: 8,
     hardAllergens: ['fisk'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Broccoli och rotfrukter fyller halva tallriken enligt tallriksmodellen.',
     ingredients: [
       {
         name: 'Laxfilé',
@@ -1490,14 +1376,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'amber',
-    baseCalories: 520,
-    protein: 19,
-    carbs: 80,
-    fat: 12,
-    fiber: 14,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Långsamma kolhydrater från sötpotatis och bönor ger lugn kvällsmättnad.',
     ingredients: [
       {
         name: 'Sötpotatis (stor)',
@@ -1550,14 +1430,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Medel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'forest',
-    baseCalories: 530,
-    protein: 28,
-    carbs: 52,
-    fat: 22,
-    fiber: 8,
     hardAllergens: ['soja'],
     preferredStores: [...BIG_STORES],
-    maintenanceTip: 'Tofu är proteinrikt, klimatsmart och mättar förvånansvärt bra.',
     ingredients: [
       {
         name: 'Fast naturell tofu',
@@ -1640,14 +1514,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Medel',
     dietTags: ['allt'],
     accentTone: 'slate',
-    baseCalories: 570,
-    protein: 38,
-    carbs: 54,
-    fat: 21,
-    fiber: 5,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Fläskfilé är ett av de magraste köttslagen och håller mättnaden hela kvällen.',
     ingredients: [
       {
         name: 'Svensk fläskfilé',
@@ -1717,14 +1585,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'amber',
-    baseCalories: 230,
-    protein: 7,
-    carbs: 26,
-    fat: 12,
-    fiber: 6,
     hardAllergens: ['jordnotter'],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Ett äpple ihop med nyttigt fett mättar dubbelt så bra som bara frukt.',
     ingredients: [
       {
         name: 'Svenskt äpple',
@@ -1756,14 +1618,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['allt'],
     accentTone: 'forest',
-    baseCalories: 210,
-    protein: 16,
-    carbs: 22,
-    fat: 4,
-    fiber: 6,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Lågt energiinnehåll men gott om tuggmotstånd och protein.',
     ingredients: [
       {
         name: 'Rågknäckebröd',
@@ -1810,14 +1666,8 @@ export const RECIPES: Recipe[] = [
     dietTags: ['vegetarisk', 'pescatarisk', 'allt'],
     image: RECIPE_IMAGES.kvargBar,
     accentTone: 'berry',
-    baseCalories: 220,
-    protein: 22,
-    carbs: 17,
-    fat: 6,
-    fiber: 6,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Välj kvarg utan tillsatt socker för jämnare energikurva.',
     ingredients: [
       {
         name: 'Kvarg naturell eller vanilj (utan tillsatt socker)',
@@ -1868,14 +1718,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'oat',
-    baseCalories: 225,
-    protein: 8,
-    carbs: 26,
-    fat: 9,
-    fiber: 8,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Grönsaksstavar ger krisp och mättnad för minimal energi.',
     ingredients: [
       {
         name: 'Hummus',
@@ -1921,14 +1765,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'oat',
-    baseCalories: 245,
-    protein: 6,
-    carbs: 29,
-    fat: 12,
-    fiber: 5,
     hardAllergens: [],
     preferredStores: [...ALL_MAJOR_STORES],
-    maintenanceTip: 'Naturligt söt energi kombinerad med mineralrika kärnor.',
     ingredients: [
       {
         name: 'Banan',
@@ -1964,14 +1802,8 @@ export const RECIPES: Recipe[] = [
     difficulty: 'Enkel',
     dietTags: ['vegansk', 'vegetarisk', 'pescatarisk', 'allt'],
     accentTone: 'forest',
-    baseCalories: 215,
-    protein: 19,
-    carbs: 15,
-    fat: 8,
-    fiber: 9,
     hardAllergens: ['soja'],
     preferredStores: [...BIG_STORES],
-    maintenanceTip: 'Hela 19 g växtprotein i en liten skål – otroligt mättande.',
     ingredients: [
       {
         name: 'Frysta edamamebönor (skalade)',
