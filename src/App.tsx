@@ -48,7 +48,7 @@ function App() {
   const [mealFilter, setMealFilter] = useState<MealType | 'alla'>('alla');
   const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
   const safeRecipes = useMemo(() => RECIPES.filter((recipe) => isSuitable(recipe, settings)), [settings]);
-  const recipeById = useMemo(() => new Map(RECIPES.map((recipe) => [recipe.id, recipe])), []);
+  const recipeById = useMemo(() => new Map<string, Recipe>(RECIPES.map((recipe) => [recipe.id, recipe] as const)), []);
   const filteredRecipes = useMemo(() => {
     const term = query.trim().toLocaleLowerCase('sv');
     return safeRecipes.filter((recipe) => {
