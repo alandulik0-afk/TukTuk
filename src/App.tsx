@@ -5,14 +5,16 @@ import { ALLERGENS } from './data/allergens';
 import { Recipe, MealType, DayName, AllergenId, DietPreference } from './types';
 import { RecipeVisual } from './components/RecipeVisual';
 
-type MealSlot = 'frukost' | 'lunch' | 'middag';
+type MealSlot = 'frukost' | 'fika' | 'middag';
 type View = 'vecka' | 'recept' | 'inkop' | 'installningar';
 type Settings = { diet: DietPreference; allergies: AllergenId[] };
 type WeekPlan = Record<DayName, Record<MealSlot, string>>;
 const DAYS: DayName[] = ['Måndag', 'Tisdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lördag', 'Söndag'];
-const MEALS: { id: MealSlot; label: string }[] = [{ id: 'frukost', label: 'Frukost' }, { id: 'lunch', label: 'Lunch' }, { id: 'middag', label: 'Middag' }];
+const MEALS: { id: MealSlot; label: string }[] = [{ id: 'frukost', label: 'Frukost' }, { id: 'fika', label: 'Fika' }, { id: 'middag', label: 'Middag' }];
 const DEFAULT_SETTINGS: Settings = { diet: 'allt', allergies: [] };
 const STORAGE_KEY = 'matplaneraren_v1';
+const recipeTypeForSlot = (slot: MealSlot): MealType => slot === 'fika' ? 'mellanmal' : slot;
+const ingredientMatches = (ingredient: string, pantry: string[]) => pantry.some((item) => ingredient.toLocaleLowerCase('sv').includes(item) || item.includes(ingredient.toLocaleLowerCase('sv')));
 
 function isSuitable(recipe: Recipe, settings: Settings) {
   if (!recipe.dietTags.includes(settings.diet)) return false;
@@ -24,7 +26,7 @@ function makeWeek(settings: Settings): WeekPlan {
   for (const day of DAYS) {
     result[day] = { frukost: '', lunch: '', middag: '' };
     for (const meal of MEALS) {
-      const choices = RECIPES.filter((recipe) => recipe.mealType === meal.id && isSuitable(recipe, settings));
+      const choices = RECIPES.filter((recipe) => recipe.mealType === recipeTypeForSlot(meal.id) && isSuitable(recipe, settings));
       if (choices.length) result[day][meal.id] = choices[Math.floor(Math.random() * choices.length)].id;
     }
   }
@@ -34,7 +36,7 @@ function readSaved() {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
     if (!value) return null;
-    return JSON.parse(value) as { settings?: Settings; plan?: WeekPlan; servings?: number };
+    return JSON.parse(value) as { settings?: Settings; plan?: WeekPlan; servings?: number; pantry?: string[] };
   } catch { return null; }
 }
 
@@ -43,6 +45,8 @@ function App() {
   const [settings, setSettings] = useState<Settings>(saved?.settings || DEFAULT_SETTINGS);
   const [plan, setPlan] = useState<WeekPlan>(saved?.plan || makeWeek(saved?.settings || DEFAULT_SETTINGS));
   const [servings, setServings] = useState(saved?.servings || 2);
+  const [pantryText, setPantryText] = useState((saved?.pantry || []).join(', '));
+  const pantry = useMemo(() => pantryText.split(',').map((item) => item.trim().toLocaleLowerCase('sv')).filter(Boolean), [pantryText]);
   const [view, setView] = useState<View>('vecka');
   const [query, setQuery] = useState('');
   const [mealFilter, setMealFilter] = useState<MealType | 'alla'>('alla');
@@ -59,11 +63,27 @@ function App() {
   }, [safeRecipes, query, mealFilter]);
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, plan, servings })); } catch { /* local storage unavailable */ }
-  }, [settings, plan, servings]);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, plan, servings, pantry })); } catch { /* local storage unavailable */ }
+  }, [settings, plan, servings, pantry]);
 
   const updateSettings = (next: Settings) => { setSettings(next); setPlan(makeWeek(next)); };
   const setMeal = (day: DayName, meal: MealSlot, recipeId: string) => setPlan((current) => ({ ...current, [day]: { ...current[day], [meal]: recipeId } }));
+  const planFromPantry = () => {
+    const next = {} as WeekPlan;
+    for (const day of DAYS) {
+      next[day] = { frukost: '', fika: '', middag: '' };
+      for (const meal of MEALS) {
+        const choices = safeRecipes.filter((recipe) => recipe.mealType === recipeTypeForSlot(meal.id));
+        const ranked = choices.map((recipe) => ({
+          recipe,
+          matches: recipe.ingredients.filter((ingredient) => ingredientMatches(ingredient.name, pantry)).length,
+        })).filter((item) => item.matches > 0).sort((a, b) => b.matches - a.matches);
+        if (ranked.length) next[day][meal.id] = ranked[0].recipe.id;
+      }
+    }
+    setPlan(next);
+    setView('vecka');
+  };
   const toggleAllergen = (id: AllergenId) => {
     const next = settings.allergies.includes(id) ? settings.allergies.filter((item) => item !== id) : [...settings.allergies, id];
     updateSettings({ ...settings, allergies: next });
@@ -103,14 +123,15 @@ function App() {
     <main className="mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-10">
       {view === 'vecka' && <section className="space-y-7">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-sm font-semibold uppercase tracking-wider text-[#4B6B5A]">Planera smartare</p><h1 className="mt-1 font-display text-3xl font-semibold sm:text-4xl">Din veckoplan</h1><p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#525B55]">Välj rätter för veckan, byt måltider när du vill och skapa en samlad inköpslista.</p></div><button onClick={() => setPlan(makeWeek(settings))} className="rounded-lg bg-[#1B4332] px-4 py-3 text-sm font-semibold text-white hover:bg-[#143326]">Skapa ny veckoplan</button></div>
+        <div className="rounded-xl border border-[#E2E6E0] bg-white p-4 space-y-3"><div><label className="text-sm font-semibold" htmlFor="pantry">Vad har du hemma?</label><p className="mt-1 text-xs text-[#66716A]">Skriv ingredienser separerade med kommatecken, till exempel havregryn, banan, ägg, mjölk, potatis.</p></div><textarea id="pantry" value={pantryText} onChange={(event) => setPantryText(event.target.value)} placeholder="Skriv maten du har hemma..." className="min-h-24 w-full rounded-lg border border-[#D4DAD2] bg-white px-3 py-2.5 text-sm outline-none focus:border-[#1B4332]" /><button onClick={planFromPantry} disabled={pantry.length === 0} className="rounded-lg bg-[#1B4332] px-4 py-3 text-sm font-semibold text-white hover:bg-[#143326] disabled:cursor-not-allowed disabled:opacity-40">Välj frukost, fika och middag åt mig</button><p className="text-xs text-[#66716A]">Förslagen prioriterar recept som använder ingredienser du har hemma. Kontrollera alltid vad som saknas och allergenerna.</p></div>
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#E2E6E0] bg-white p-4"><label className="text-sm font-medium">Portioner per måltid</label><select value={servings} onChange={(event) => setServings(Number(event.target.value))} className="rounded-lg border border-[#D4DAD2] bg-white px-3 py-2 text-sm">{[1,2,3,4,5,6,7,8].map((number) => <option key={number} value={number}>{number}</option>)}</select><span className="text-xs text-[#66716A]">Inköpslistan räknas om automatiskt.</span></div>
-        <div className="space-y-4">{DAYS.map((day) => <article key={day} className="overflow-hidden rounded-xl border border-[#E2E6E0] bg-white"><div className="border-b border-[#E9ECE7] bg-[#F0F3EF] px-5 py-3 font-semibold">{day}</div><div className="grid gap-3 p-4 md:grid-cols-3">{MEALS.map((meal) => { const recipe = recipeById.get(plan[day][meal.id]); const choices = safeRecipes.filter((item) => item.mealType === meal.id); return <div key={meal.id} className="min-w-0 space-y-2"><label className="text-xs font-semibold uppercase tracking-wide text-[#66716A]">{meal.label}</label><select value={recipe?.id || ''} onChange={(event) => setMeal(day, meal.id, event.target.value)} className="w-full rounded-lg border border-[#D4DAD2] bg-white px-3 py-2.5 text-sm"><option value="">Välj recept</option>{choices.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select>{recipe && <button onClick={() => setSelectedRecipe(recipe)} className="flex w-full items-center gap-3 rounded-lg bg-[#F7F8F6] p-2 text-left hover:bg-[#EEF2ED]"><div className="h-14 w-16 shrink-0 overflow-hidden rounded-md"><RecipeVisual recipe={recipe} aspectClass="h-full w-full"/></div><span className="min-w-0"><span className="block line-clamp-2 text-sm font-medium">{recipe.title}</span><span className="mt-1 flex items-center gap-1 text-xs text-[#66716A]"><Clock3 size={12}/>{recipe.prepMinutes} min</span></span></button>}</div>; })}</div></article>)}</div>
+        <div className="space-y-4">{DAYS.map((day) => <article key={day} className="overflow-hidden rounded-xl border border-[#E2E6E0] bg-white"><div className="border-b border-[#E9ECE7] bg-[#F0F3EF] px-5 py-3 font-semibold">{day}</div><div className="grid gap-3 p-4 md:grid-cols-3">{MEALS.map((meal) => { const recipe = recipeById.get(plan[day][meal.id]); const choices = safeRecipes.filter((item) => item.mealType === recipeTypeForSlot(meal.id)); return <div key={meal.id} className="min-w-0 space-y-2"><label className="text-xs font-semibold uppercase tracking-wide text-[#66716A]">{meal.label}</label><select value={recipe?.id || ''} onChange={(event) => setMeal(day, meal.id, event.target.value)} className="w-full rounded-lg border border-[#D4DAD2] bg-white px-3 py-2.5 text-sm"><option value="">Välj recept</option>{choices.map((item) => <option key={item.id} value={item.id}>{item.title}</option>)}</select>{recipe && <button onClick={() => setSelectedRecipe(recipe)} className="flex w-full items-center gap-3 rounded-lg bg-[#F7F8F6] p-2 text-left hover:bg-[#EEF2ED]"><div className="h-14 w-16 shrink-0 overflow-hidden rounded-md"><RecipeVisual recipe={recipe} aspectClass="h-full w-full"/></div><span className="min-w-0"><span className="block line-clamp-2 text-sm font-medium">{recipe.title}</span><span className="mt-1 flex items-center gap-1 text-xs text-[#66716A]"><Clock3 size={12}/>{recipe.prepMinutes} min</span></span></button>}</div>; })}</div></article>)}</div>
       </section>}
 
       {view === 'recept' && <section className="space-y-6">
         <div><p className="text-sm font-semibold uppercase tracking-wider text-[#4B6B5A]">Hitta inspiration</p><h1 className="mt-1 font-display text-3xl font-semibold sm:text-4xl">Receptbibliotek</h1><p className="mt-2 text-sm text-[#525B55]">{filteredRecipes.length} recept visas med dina valda filter.</p></div>
-        <div className="flex flex-col gap-3 sm:flex-row"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#66716A]" size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Sök recept eller ingrediens" className="w-full rounded-lg border border-[#D4DAD2] bg-white py-3 pl-10 pr-3 text-sm outline-none focus:border-[#1B4332]"/></div><select value={mealFilter} onChange={(event) => setMealFilter(event.target.value as MealType | 'alla')} className="rounded-lg border border-[#D4DAD2] bg-white px-3 py-3 text-sm"><option value="alla">Alla måltider</option><option value="frukost">Frukost</option><option value="lunch">Lunch</option><option value="middag">Middag</option><option value="mellanmal">Mellanmål</option></select></div>
-        {filteredRecipes.length === 0 ? <p className="rounded-xl border border-[#E2E6E0] bg-white p-8 text-center text-sm text-[#66716A]">Inga recept hittades. Prova att ändra sökningen eller filtren.</p> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{filteredRecipes.map((recipe) => <button key={recipe.id} onClick={() => setSelectedRecipe(recipe)} className="overflow-hidden rounded-xl border border-[#E2E6E0] bg-white text-left transition-shadow hover:shadow-md"><RecipeVisual recipe={recipe} aspectClass="aspect-[16/10] w-full"/><div className="space-y-2 p-4"><p className="text-xs font-medium text-[#4B6B5A]">{recipe.mealType === 'frukost' ? 'Frukost' : recipe.mealType === 'lunch' ? 'Lunch' : recipe.mealType === 'middag' ? 'Middag' : 'Mellanmål'} · {recipe.prepMinutes} min</p><h2 className="font-display text-lg font-semibold">{recipe.title}</h2><p className="line-clamp-2 text-sm text-[#66716A]">{recipe.subtitle}</p></div></button>)}</div>}
+        <div className="flex flex-col gap-3 sm:flex-row"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#66716A]" size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Sök recept eller ingrediens" className="w-full rounded-lg border border-[#D4DAD2] bg-white py-3 pl-10 pr-3 text-sm outline-none focus:border-[#1B4332]"/></div><select value={mealFilter} onChange={(event) => setMealFilter(event.target.value as MealType | 'alla')} className="rounded-lg border border-[#D4DAD2] bg-white px-3 py-3 text-sm"><option value="alla">Alla måltider</option><option value="frukost">Frukost</option><option value="lunch">Lunch</option><option value="mellanmal">Fika</option><option value="middag">Middag</option><option value="mellanmal">Mellanmål</option></select></div>
+        {filteredRecipes.length === 0 ? <p className="rounded-xl border border-[#E2E6E0] bg-white p-8 text-center text-sm text-[#66716A]">Inga recept hittades. Prova att ändra sökningen eller filtren.</p> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{filteredRecipes.map((recipe) => <button key={recipe.id} onClick={() => setSelectedRecipe(recipe)} className="overflow-hidden rounded-xl border border-[#E2E6E0] bg-white text-left transition-shadow hover:shadow-md"><RecipeVisual recipe={recipe} aspectClass="aspect-[16/10] w-full"/><div className="space-y-2 p-4"><p className="text-xs font-medium text-[#4B6B5A]">{recipe.mealType === 'frukost' ? 'Frukost' : recipe.mealType === 'lunch' ? 'Lunch' : recipe.mealType === 'middag' ? 'Middag' : 'Fika'} · {recipe.prepMinutes} min</p><h2 className="font-display text-lg font-semibold">{recipe.title}</h2><p className="line-clamp-2 text-sm text-[#66716A]">{recipe.subtitle}</p></div></button>)}</div>}
       </section>}
 
       {view === 'inkop' && <section className="space-y-6">
