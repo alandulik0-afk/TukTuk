@@ -80,10 +80,10 @@ jobs:
           """
           if "signingConfigs {" not in source:
               source = source.replace("    buildTypes {", signing + "\n    buildTypes {", 1)
-          needle = "buildTypes {\\n        release {"
+          needle = "buildTypes {\n        release {"
           if needle not in source:
               raise SystemExit("Could not locate release build type for signing")
-          source = source.replace(needle, needle + "\\n            signingConfig signingConfigs.release", 1)
+          source = source.replace(needle, needle + "\n            signingConfig signingConfigs.release", 1)
 
           path.write_text(source)
           PY
